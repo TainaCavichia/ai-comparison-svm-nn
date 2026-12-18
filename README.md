@@ -1,52 +1,54 @@
 # ai-comparison-svm-nn
 
-This repository contains a practical, math-first implementation of two of the most iconic algorithms in Artificial Intelligence: Support Vector Machines (SVM) and Artificial Neural Networks (ANN). 
+A comparative study of two machine learning classification algorithms implemented from scratch using **Python, NumPy, and Pandas**.
 
-The main objective of this project is to apply both models to the MNIST dataset (handwritten digit classification from 0 to 9) to analyze and compare their performance, building everything from scratch using only NumPy and Pandas.
+Developed as part of an Artificial Intelligence course at Federal University of ABC in 2026, this project evaluates a Linear Support Vector Machine (SVM) and a Single-Layer Perceptron (SLP) on two classification tasks: handwritten digit recognition and spam detection.
 
----
+## Algorithms
 
-## Project Highlights
+- **Linear SVM:** implemented using hinge loss and the One-vs-One (OvO) strategy for multiclass classification.
+- **Single-Layer Perceptron (SLP):** implemented with a Softmax output layer, categorical cross-entropy loss, and backpropagation.
 
-Unlike projects that rely on out-of-the-box libraries like scikit-learn, TensorFlow, or PyTorch, this code was built by translating mathematical equations directly into linear and matrix programming logic:
-- **No ML Frameworks:** All optimization and linear algebra are solved natively using NumPy array operations.
-- **Conceptual Focus:** Clean, well-commented code designed to demonstrate the inner workings of optimization algorithms and cost functions.
+Both models use mini-batch gradient-based optimization and are implemented without machine learning frameworks.
 
----
+## Datasets
 
-## Implemented Models
+- **MNIST:** handwritten digit classification using 784 pixel features and 10 classes.
+- **Spam Detection:** binary classification using five numerical features to distinguish spam from non-spam messages.
 
-### 1. Linear Support Vector Machine (SVM)
-- **Multi-Class Approach:** One-vs-One (OvO) strategy, training an ensemble of 45 independent binary classifiers to cover the 10 classes of MNIST.
-- **Optimization:** Stochastic Gradient Descent (SGD) with refined update mechanisms.
-- **Cost Function:** Hinge Loss with L2 Regularization for geometric margin maximization.
+Data preprocessing includes feature standardization based exclusively on training data. The spam dataset also uses undersampling to reduce class imbalance during training.
 
-### 2. Neural Network (Single-Layer Perceptron)
-- **Architecture:** A single-layer Perceptron network connecting the 784 input features (pixels) directly to the 10 output neurons (one for each digit).
-- **Core Algorithm:** Weight adjustment via Gradient Descent applied to the output layer.
-- **Activation and Cost:** Output processed via the Softmax function to generate probabilities and optimized using Cross-Entropy Loss.
+## Methodology
 
----
+- Dataset split into training (64%), validation (16%), and test (20%) sets.
+- Hyperparameter experiments involving the number of epochs and learning rate; SVM experiments also vary the regularization parameter (`C`).
+- Model selection based on validation macro F1-score.
+- Final evaluation using five random seeds, reporting mean and standard deviation.
 
-## Optimization Techniques (Training Enhancements)
+**Evaluation metrics:** Accuracy, Precision, Recall, Macro F1-score, and execution time.
 
-To accelerate convergence and ensure high accuracy on MNIST, both models were enhanced with:
-- **Mini-batch Gradient Descent:** Training is performed neither sample-by-sample nor on the full dataset at once. Data is processed in mini-batches, balancing mathematical stability and computational speed.
-- **Learning Rate Decay:** Gradual and scheduled reduction of the learning rate across epochs. This allows the models to take large steps early in training and refined steps later, preventing weights from oscillating indefinitely away from the optimal convergence point.
+## Getting Started
 
----
+Install the required dependencies:
 
-## Execution Pipeline
+```bash
+pip install numpy pandas matplotlib jupyter
+```
 
-1. **Data Loading and Manipulation:** Reading and structuring pixel matrices with Pandas.
-2. **Preprocessing:** Z-score normalization to ensure numerical stability and rapid gradient convergence.
-3. **Optimized Training:** Executing the epoch training loop using mini-batches and learning rate decay.
-4. **Evaluation:** Generating accuracy metrics and confusion matrices to identify major prediction failure modes (e.g., confusing the digit 4 with 9).
+Clone the repository:
 
----
+```bash
+git clone https://github.com/TainaCavichia/ai-comparison-svm-nn.git
+cd ai-comparison-svm-nn
+```
 
-## Technologies Used
+Run the notebook:
 
-- Python (Base language)
-- NumPy (Numerical computing, matrices, and linear algebra)
-- Pandas (Dataset structuring and loading)
+```bash
+jupyter notebook svm_vs_nn.ipynb
+```
+
+## Authors
+
+- Tainá Cavichia Alves
+- Lucas Davi Lorena Olinda
